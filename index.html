@@ -6,15 +6,19 @@
   <title>Saran Karthik — Backend &amp; Distributed Systems Engineer</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --card: #121826;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
-      --border: #1f2937;
+      --bg: #111317;
+      --card: #181c22;
+      --text: #f1f5f9;
+      --muted: #9aa4b2;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --highlight: #f59e0b;
+      --highlight-soft: rgba(245, 158, 11, 0.14);
+      --border: #262c36;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
@@ -22,11 +26,42 @@
       line-height: 1.65;
       padding: 48px 20px;
     }
-    .container { max-width: 860px; margin: 0 auto; }
+    .container { max-width: 880px; margin: 0 auto; }
+
+    /* HEADER & AVATAR */
     header { margin-bottom: 44px; }
-    h1 { font-size: 2.1rem; margin-bottom: 6px; }
-    .role { color: var(--accent); font-weight: 600; margin-bottom: 14px; font-size: 1.05rem; }
-    .hero-copy { color: var(--muted); max-width: 700px; margin-bottom: 22px; }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 22px;
+      margin-bottom: 18px;
+    }
+    .avatar-wrap {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    h1 { font-size: 2.1rem; line-height: 1.2; margin-bottom: 4px; }
+    .role { color: var(--accent); font-weight: 600; font-size: 1.05rem; }
+    .hero-copy { color: var(--muted); max-width: 720px; margin-bottom: 22px; }
+
     .btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
     .btn {
       display: inline-block;
@@ -37,28 +72,47 @@
       text-decoration: none;
       cursor: pointer;
       border: 1px solid var(--border);
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
     .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
-    .btn-primary { background: var(--accent); color: #061018; border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #07130e; border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
     .btn-secondary { background: var(--card); color: var(--text); }
 
-    section { margin-bottom: 40px; }
+    section { margin-bottom: 42px; }
     h2 {
       font-size: 1.25rem;
       margin-bottom: 16px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 8px;
     }
-    .about-box {
+
+    /* ABOUT & EXPERIENCE */
+    .box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 20px;
-      color: var(--muted);
     }
+    .about-box { color: var(--muted); }
     .about-box p + p { margin-top: 12px; }
 
+    .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .exp-title { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    .exp-company { color: var(--accent); font-weight: 600; }
+    .exp-period { font-size: 0.88rem; color: var(--muted); }
+    .exp-list { padding-left: 18px; color: var(--muted); }
+    .exp-list li { margin-bottom: 8px; font-size: 0.94rem; }
+    .exp-list li:last-child { margin-bottom: 0; }
+
+    /* SKILLS & CHIPS */
     .stack-group {
       background: var(--card);
       border: 1px solid var(--border);
@@ -66,35 +120,34 @@
       padding: 18px;
       margin-bottom: 14px;
     }
+    .stack-group:last-child { margin-bottom: 0; }
     .stack-label {
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 700;
       color: var(--muted);
       margin-bottom: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
     }
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
       font-size: 0.86rem;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
     }
     .chip-learning {
-      border-color: rgba(56, 189, 248, 0.45);
-      color: var(--accent);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: var(--highlight);
+      background: var(--highlight-soft);
     }
 
+    /* PROJECTS GRID */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
       gap: 16px;
     }
     .card {
@@ -106,16 +159,26 @@
       flex-direction: column;
       justify-content: space-between;
     }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
     .card h3 { font-size: 1rem; }
     .badge {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       padding: 2px 8px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
       white-space: nowrap;
+    }
+    .badge-now {
+      background: var(--highlight-soft);
+      color: var(--highlight);
     }
     .card p { color: var(--muted); font-size: 0.92rem; }
     .metric {
@@ -126,34 +189,46 @@
       display: block;
     }
     .card-link {
-      margin-top: 10px;
+      margin-top: 12px;
       display: inline-block;
       font-size: 0.88rem;
-      color: var(--accent);
+      font-weight: 600;
+      color: var(--highlight);
       text-decoration: none;
     }
     .card-link:hover { text-decoration: underline; }
 
-    .contact-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-    }
+    /* CONTACT */
     .contact-card p { color: var(--muted); margin-bottom: 14px; font-size: 0.95rem; }
     .contact-links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-    .copy-status { font-size: 0.85rem; color: var(--accent); margin-left: 4px; }
+    .copy-status { font-size: 0.85rem; color: var(--accent); font-weight: 600; margin-left: 4px; }
   </style>
 </head>
 <body>
   <div class="container">
+    <!-- HEADER -->
     <header>
-      <h1>Saran Karthik</h1>
-      <div class="role">Backend &amp; Distributed Systems Engineer</div>
+      <div class="hero-top">
+        <div class="avatar-wrap" id="avatarBox">
+          <img
+            src="./Saran Karthik.png"
+            alt="Saran Karthik"
+            onload="this.parentElement.classList.add('has-photo')"
+            onerror="this.style.display='none'; document.getElementById('avatarInitials').style.display='block';"
+          />
+          <span id="avatarInitials" style="display:none;">SK</span>
+        </div>
+        <div>
+          <h1>Saran Karthik</h1>
+          <div class="role">Backend &amp; Distributed Systems Engineer</div>
+        </div>
+      </div>
+
       <p class="hero-copy">
         Backend engineer with 3+ years of experience designing asynchronous microservices, high-throughput REST APIs,
-        and event-driven cloud architectures. AWS Certified Developer Associate building hands-on depth in Java and Spring Boot.
+        and event-driven AWS architectures. AWS Certified Developer Associate building hands-on depth in Java and Spring Boot.
       </p>
+
       <div class="btn-row">
         <a class="btn btn-primary" href="./Saran%20Karthik%20M.pdf" download="Saran_Karthik_M.pdf">Download Resume</a>
         <a class="btn btn-secondary" href="https://github.com/isarankarthik" target="_blank" rel="noopener">GitHub</a>
@@ -162,9 +237,10 @@
       </div>
     </header>
 
+    <!-- ABOUT -->
     <section id="about">
       <h2>About</h2>
-      <div class="about-box">
+      <div class="box about-box">
         <p>
           I’m a backend software engineer with over three years of experience building reliable, data-heavy systems—including
           payroll orchestration services, reporting pipelines, and event-driven AWS workflows. I care deeply about what happens
@@ -177,6 +253,35 @@
       </div>
     </section>
 
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="box">
+        <div class="exp-header">
+          <div>
+            <span class="exp-title">Software Developer &amp; Senior Software Engineer</span>
+            <span class="exp-company"> · My Digital Accounts</span>
+          </div>
+          <span class="exp-period">Sep 2023 – Nov 2026</span>
+        </div>
+        <ul class="exp-list">
+          <li>
+            Co-developed backend services orchestrating asynchronous payroll runs for 1,000+ employees per cycle and
+            migrated legacy modules into modular REST APIs.
+          </li>
+          <li>
+            Cut bulk payroll report generation time from 20s to 10s using generated columns and composite MySQL indexes,
+            and improved API and reporting latency via Redis caching.
+          </li>
+          <li>
+            Architected an event-driven AWS bounce-tracking pipeline (SES, SNS, SQS, Lambda) that reduced "email not
+            received" support tickets from ~50 to &lt;5, and prevented duplicate payslips using centralized concurrency guards.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SKILLS & TECH STACK -->
     <section id="stack">
       <h2>Skills &amp; Tech Stack</h2>
 
@@ -225,6 +330,7 @@
       </div>
     </section>
 
+    <!-- PROJECTS & ENGINEERING WORK -->
     <section id="projects">
       <h2>Projects &amp; Engineering Work</h2>
       <div class="grid">
@@ -232,7 +338,7 @@
           <div>
             <div class="card-top">
               <h3>Spring Boot Backend Service</h3>
-              <span class="badge">Building Now</span>
+              <span class="badge badge-now">Building Now</span>
             </div>
             <p>
               Hands-on backend project in Java and Spring Boot focusing on clean REST APIs, database persistence,
@@ -246,7 +352,7 @@
           <div>
             <div class="card-top">
               <h3>DSA Practice in Java</h3>
-              <span class="badge">Building Now</span>
+              <span class="badge badge-now">Building Now</span>
             </div>
             <p>
               Structured problem-solving across arrays, sliding window, linked lists, stacks, queues, and core data structures
@@ -313,9 +419,10 @@
       </div>
     </section>
 
+    <!-- CONTACT -->
     <section id="contact">
       <h2>Contact</h2>
-      <div class="contact-card">
+      <div class="box contact-card">
         <p>
           Open to backend and software engineering roles. Reach out directly via email or connect on LinkedIn and GitHub.
         </p>
