@@ -59,6 +59,39 @@
     }
     .about-box p + p { margin-top: 12px; }
 
+    .stack-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .stack-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      font-size: 0.86rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .chip-learning {
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--accent);
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -122,7 +155,7 @@
         and event-driven cloud architectures. AWS Certified Developer Associate building hands-on depth in Java and Spring Boot.
       </p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="./Saran Karthik M.pdf" download="Saran_Karthik_M.pdf">Download Resume</a>
+        <a class="btn btn-primary" href="./Saran%20Karthik%20M.pdf" download="Saran_Karthik_M.pdf">Download Resume</a>
         <a class="btn btn-secondary" href="https://github.com/isarankarthik" target="_blank" rel="noopener">GitHub</a>
         <a class="btn btn-secondary" href="https://www.linkedin.com/in/saran-karthik-m/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn btn-secondary" href="#contact">Contact</a>
@@ -145,25 +178,49 @@
     </section>
 
     <section id="stack">
-      <h2>Core Stack</h2>
-      <div class="grid">
-        <div class="card">
-          <div>
-            <h3>Languages &amp; Backend</h3>
-            <p>Java, Spring Boot (Learning), PHP (Laravel), Node.js (Express), SQL</p>
-          </div>
+      <h2>Skills &amp; Tech Stack</h2>
+
+      <div class="stack-group">
+        <div class="stack-label">Core Strengths</div>
+        <div class="chips">
+          <span class="chip">Backend Architecture</span>
+          <span class="chip">Distributed &amp; Async Systems</span>
+          <span class="chip">REST APIs</span>
+          <span class="chip">Database &amp; Query Tuning</span>
+          <span class="chip chip-learning">Data Structures &amp; Algorithms</span>
         </div>
-        <div class="card">
-          <div>
-            <h3>Cloud &amp; Infrastructure</h3>
-            <p>AWS (SQS, SNS, SES, Lambda), Docker, Nginx, Linux</p>
-          </div>
+      </div>
+
+      <div class="stack-group">
+        <div class="stack-label">Languages</div>
+        <div class="chips">
+          <span class="chip">PHP</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">SQL</span>
+          <span class="chip chip-learning">Java (Learning)</span>
         </div>
-        <div class="card">
-          <div>
-            <h3>Databases &amp; Caching</h3>
-            <p>MySQL (Generated Columns, Composite Indexing, Query Tuning), Redis</p>
-          </div>
+      </div>
+
+      <div class="stack-group">
+        <div class="stack-label">Frameworks &amp; Runtime</div>
+        <div class="chips">
+          <span class="chip">Laravel</span>
+          <span class="chip">Node.js</span>
+          <span class="chip">Express</span>
+          <span class="chip chip-learning">Spring Boot (Learning)</span>
+        </div>
+      </div>
+
+      <div class="stack-group">
+        <div class="stack-label">Databases, Cloud &amp; Tools</div>
+        <div class="chips">
+          <span class="chip">MySQL</span>
+          <span class="chip">Redis</span>
+          <span class="chip">AWS (SQS, SNS, SES, Lambda)</span>
+          <span class="chip">Docker</span>
+          <span class="chip">Nginx</span>
+          <span class="chip">Git</span>
+          <span class="chip">Linux</span>
         </div>
       </div>
     </section>
